@@ -1,0 +1,312 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: #ffffff;
+}
+
+.app {
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #22204b, #0b1020 55%);
+}
+
+/* Navbar */
+.navbar {
+  height: 80px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #293653;
+}
+
+.navbar h2 {
+  font-size: 26px;
+  margin: 0;
+}
+
+.navbar h2 span {
+  color: #9875ff;
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  background: #7952e8;
+  padding: 12px 22px;
+  border-radius: 8px;
+}
+
+/* Hero */
+.hero {
+  width: 100%;
+  padding: 75px 20px 50px;
+}
+
+.hero-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.tagline {
+  color: #a78bfa;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.15;
+  margin: 25px 0;
+}
+
+.hero-content h1 span {
+  color: #9875ff;
+}
+
+.description {
+  color: #aab5ca;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: #7952e8;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.primary-btn:hover,
+.navbar a:hover {
+  background: #6840d5;
+}
+
+/* Stats */
+.stats {
+  max-width: 850px;
+  margin: 65px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: #151d32;
+  border: 1px solid #293653;
+  border-radius: 14px;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+.stat-card h2 {
+  color: #a78bfa;
+  font-size: 32px;
+  margin: 0 0 10px;
+}
+
+.stat-card p {
+  color: #aab5ca;
+  margin: 0;
+}
+
+/* Workload and Email Section */
+.email-section {
+  max-width: 750px;
+  margin: 60px auto;
+}
+
+.email-box {
+  margin: 40px auto;
+  padding: 30px;
+  background: #151d32;
+  border: 1px solid #293653;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.email-box h2 {
+  margin-top: 0;
+}
+
+.email-box p {
+  color: #aab5ca;
+}
+
+.email-box form {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.email-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #394762;
+  border-radius: 8px;
+  background: #0e1628;
+  color: white;
+}
+
+.email-box button {
+  padding: 14px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #7952e8;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Workload Form */
+.workload-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 35px;
+  background: #151d32;
+  border: 1px solid #293653;
+  border-radius: 16px;
+}
+
+.workload-container h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.workload-container p {
+  margin-bottom: 28px;
+  color: #aab5ca;
+}
+
+.workload-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workload-container label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e5eaf5;
+}
+
+.workload-container input,
+.workload-container select {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #394762;
+  border-radius: 8px;
+  background: #0e1628;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.workload-container input:focus,
+.workload-container select:focus {
+  border-color: #8b5cf6;
+}
+
+.workload-container button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #7952e8;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.workload-container button:hover,
+.email-box button:hover {
+  background: #6840d5;
+}
+
+/* Footer */
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #8995aa;
+  border-top: 1px solid #293653;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 18px;
+  }
+
+  .hero {
+    padding-top: 45px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    margin: 40px auto;
+  }
+
+  .workload-container {
+    padding: 22px;
+  }
+
+  .email-box form {
+    flex-direction: column;
+  }
+
+  .email-box button {
+    width: 100%;
+  }
+}
+
+
+/* Savings Chart */
+
+.chart-container {
+  width: 100%;
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 28px;
+  background: #151d32;
+  border: 1px solid #394762;
+  border-radius: 16px;
+}
+
+.chart-container h2 {
+  color: #ffffff;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.chart-container p {
+  color: #aab5ca;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+  .chart-container {
+    padding: 18px;
+  }
+}
