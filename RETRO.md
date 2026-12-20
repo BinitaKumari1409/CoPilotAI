@@ -46,3 +46,10 @@
 ## 6. Conclusion
 
 Building CoPilotAI helped me understand frontend development, TypeScript, cost calculation, and application architecture. The current version is a working frontend prototype, with backend and production features planned for future development.
+
+---
+
+## Project Links
+
+- **Live Demo:** https://binitaKumari1409.github.io/CoPilotAI/
+- **GitHub Repository:** https://github.com/BinitaKumari1409/CoPilotAI
