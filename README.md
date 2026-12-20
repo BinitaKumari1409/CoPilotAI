@@ -85,6 +85,10 @@ CoPilotAI/
 
 This project is currently a development prototype. Pricing values are demo estimates and should be verified against official provider pricing before making business decisions.
 
+## Live Demo
+
+https://binitaKumari1409.github.io/CoPilotAI/
+
 ## Author
 
 Binita Kumari
