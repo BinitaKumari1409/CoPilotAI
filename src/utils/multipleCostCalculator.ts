@@ -17,8 +17,12 @@ export function calculateMultipleWorkloads(workloads: WorkloadLine[]) {
             taskType: item.taskType,
             quality: item.quality,
             prefixShare: item.prefixShare,
+
             canWait: item.canWait >= 100 ? "Yes" : "No",
-            batchShare: item.canWait,
+
+            // Batch eligibility is not collected separately yet.
+            batchShare: 0,
+
             committedCapacity: "No",
         };
 
@@ -37,11 +41,16 @@ export function calculateMultipleWorkloads(workloads: WorkloadLine[]) {
             id: item.id,
             provider: item.provider,
             model: item.model,
-            currentCost: optimization?.currentCost ?? current.monthlyCost,
+
+            currentCost:
+                optimization?.currentCost ?? current.monthlyCost,
+
             optimizedCost:
                 optimization?.optimizedCost ?? current.monthlyCost,
+
             monthlySavings:
                 optimization?.monthlySavings ?? 0,
+
             recommendedModel:
                 optimization?.recommendedModel ?? item.model,
 
@@ -52,7 +61,9 @@ export function calculateMultipleWorkloads(workloads: WorkloadLine[]) {
         };
     });
 
-    const validResults = results.filter((item) => item !== null);
+    const validResults = results.filter(
+        (item) => item !== null
+    );
 
     const totalCurrentCost = validResults.reduce(
         (total, item) => total + item.currentCost,

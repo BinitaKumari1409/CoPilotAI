@@ -11,46 +11,75 @@ export function getTop3Models(workload: Workload) {
 
     if (!currentPricing) return [];
 
-    const requiresHighQuality =
-        workload.quality.toLowerCase() === "high";
+    const taskGuidance: Record<string, string> = {
+        "Chat": "Balanced tier generally suitable",
+        "Classification / Extraction": "Budget tier may be sufficient",
+        "Summarization": "Balanced tier generally suitable",
+        "Code Generation": "Balanced or Frontier tier may be suitable",
+        "RAG / Q&A": "Balanced tier generally suitable",
+        "Agentic": "Frontier or Balanced tier may be suitable",
+    };
+
+    const requiresFrontier =
+        workload.quality === "Must stay frontier";
 
     const recommendations = Object.entries(models)
         .map(([modelName, pricing]) => {
-            const inputCost =
-                workload.requests *
-                workload.inputTokens *
-                pricing.inputPrice / 1_000_000;
+            const totalInputTokens =
+                workload.requests * workload.inputTokens;
 
-            const outputCost =
-                workload.requests *
-                workload.outputTokens *
-                pricing.outputPrice / 1_000_000;
+            const totalOutputTokens =
+                workload.requests * workload.outputTokens;
 
             const cachedTokens =
-                workload.requests *
-                workload.inputTokens *
-                (workload.prefixShare / 100);
+                totalInputTokens *
+                (Math.min(100, Math.max(0, workload.prefixShare)) / 100);
 
-            const cacheSavings =
-                pricing.cachedInputPrice !== undefined
-                    ? cachedTokens *
-                    (pricing.inputPrice - pricing.cachedInputPrice) /
-                    1_000_000
-                    : 0;
+            const normalTokens =
+                totalInputTokens - cachedTokens;
+
+            const inputCost =
+                normalTokens * pricing.inputPrice / 1_000_000;
+
+            const cachedInputCost =
+                cachedTokens *
+                (pricing.cachedInputPrice ?? pricing.inputPrice) /
+                1_000_000;
+
+            const outputCost =
+                totalOutputTokens * pricing.outputPrice / 1_000_000;
 
             const monthlyCost =
-                inputCost + outputCost - cacheSavings;
+                inputCost + cachedInputCost + outputCost;
 
             return {
                 model: modelName,
                 monthlyCost: Math.max(0, monthlyCost),
                 isCurrent: modelName === workload.model,
-                qualityNote: requiresHighQuality
-                    ? "Check high-quality performance before switching"
-                    : "Suitable for cost comparison",
+
+                qualityNote: requiresFrontier
+                    ? "Frontier quality required. Verify model capability before switching."
+                    : workload.quality === "Cheapest that works"
+                        ? "Cost-focused option. Test quality before production."
+                        : "Compare quality and cost before switching.",
+
+                taskNote:
+                    taskGuidance[workload.taskType] ??
+                    "Review model suitability for this task.",
             };
         })
         .sort((a, b) => a.monthlyCost - b.monthlyCost);
 
-    return recommendations.slice(0, 3);
+    // Keep the current model among displayed options when possible.
+    if (!recommendations.some((item) => item.isCurrent)) {
+        return recommendations.slice(0, 3);
+    }
+
+    const topThree = recommendations.slice(0, 3);
+
+    if (!topThree.some((item) => item.isCurrent)) {
+        topThree[2] = recommendations.find((item) => item.isCurrent)!;
+    }
+
+    return topThree.sort((a, b) => a.monthlyCost - b.monthlyCost);
 }

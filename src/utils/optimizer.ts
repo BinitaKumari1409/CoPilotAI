@@ -12,6 +12,7 @@ export function optimizeWorkload(workload: Workload) {
 
     if (!currentPricing) return null;
 
+    // Calculate current cost without caching
     const currentWithoutCaching = calculateMonthlyCost(
         workload,
         {
@@ -20,17 +21,20 @@ export function optimizeWorkload(workload: Workload) {
         }
     );
 
+    // Calculate current cost with caching
     const currentWithCaching = calculateMonthlyCost(
         workload,
         currentPricing
     );
 
+    // Keep the current model if frontier quality is mandatory
     const requiresHighQuality =
-        workload.quality.toLowerCase() === "high";
+        workload.quality === "Must stay frontier";
 
     let bestModel = workload.model;
     let bestResult = currentWithCaching;
 
+    // Find the lowest-cost model within the selected provider
     if (!requiresHighQuality) {
         Object.entries(models).forEach(([modelName, pricing]) => {
             const result = calculateMonthlyCost(workload, pricing);
@@ -42,15 +46,17 @@ export function optimizeWorkload(workload: Workload) {
         });
     }
 
+    // Prompt caching savings
     const cachingSavings =
         currentWithoutCaching.monthlyCost -
         currentWithCaching.monthlyCost;
 
+    // Model switching savings
     const modelDowngradeSavings =
         currentWithCaching.monthlyCost -
         bestResult.monthlyCost;
 
-    // Batch processing: demo 20% discount
+    // Batch processing discount
     const batchShare =
         workload.batchShare !== undefined
             ? Math.min(100, Math.max(0, workload.batchShare)) / 100
@@ -62,7 +68,7 @@ export function optimizeWorkload(workload: Workload) {
     const costAfterBatch =
         bestResult.monthlyCost - batchSavings;
 
-    // Committed capacity: demo 20% discount
+    // Committed capacity discount (demo assumption)
     const committedCapacityEligible =
         workload.committedCapacity === "Yes";
 
@@ -74,6 +80,7 @@ export function optimizeWorkload(workload: Workload) {
     const optimizedCost =
         costAfterBatch - committedCapacitySavings;
 
+    // Total monthly savings
     const monthlySavings =
         currentWithoutCaching.monthlyCost - optimizedCost;
 
@@ -85,6 +92,7 @@ export function optimizeWorkload(workload: Workload) {
     return {
         currentModel: workload.model,
         recommendedModel: bestModel,
+
         currentCost: currentWithoutCaching.monthlyCost,
         optimizedCost,
         monthlySavings,
@@ -100,7 +108,9 @@ export function optimizeWorkload(workload: Workload) {
             {
                 name: "Model Downgrade",
                 amount: modelDowngradeSavings,
-                status: "Calculated",
+                status: requiresHighQuality
+                    ? "Disabled: frontier quality required"
+                    : "Calculated",
             },
             {
                 name: "Batch Processing",
@@ -119,8 +129,10 @@ export function optimizeWorkload(workload: Workload) {
         ],
 
         recommendation:
-            bestModel === workload.model
-                ? "Your current model is already the lowest-cost option under this rule."
-                : `Consider switching to ${bestModel} to reduce your estimated cost.`,
+            requiresHighQuality
+                ? "Current model retained because frontier quality is required."
+                : bestModel === workload.model
+                    ? "Your current model is already the lowest-cost option under this rule."
+                    : `Consider switching to ${bestModel} to reduce your estimated cost.`,
     };
 }
