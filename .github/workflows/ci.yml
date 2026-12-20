@@ -1,4 +1,4 @@
-name: CostPilotAI CI
+name: CoPilotAI CI
 
 on:
   push:

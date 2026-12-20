@@ -1,4 +1,4 @@
-# CostPilotAI - Build Log
+# CoPilotAI - Build Log
 
 ## Project Development Progress
 

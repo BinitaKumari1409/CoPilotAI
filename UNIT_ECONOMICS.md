@@ -1,8 +1,8 @@
-# CostPilotAI - Unit Economics
+# CoPilotAI - Unit Economics
 
 ## 1. Overview
 
-This document describes the proposed business model and estimated operating costs of CostPilotAI.
+This document describes the proposed business model and estimated operating costs of CoPilotAI.
 
 ## 2. Revenue Model
 
@@ -62,4 +62,4 @@ These are proposed plans, not currently available paid services.
 
 ## 8. Conclusion
 
-CostPilotAI has potential as a SaaS product. Actual unit economics will be calculated after collecting real usage, revenue and operating cost data.
+CoPilotAI has potential as a SaaS product. Actual unit economics will be calculated after collecting real usage, revenue and operating cost data.

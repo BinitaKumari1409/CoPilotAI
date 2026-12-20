@@ -1,4 +1,4 @@
-# CostPilotAI - Project Retrospective
+# CoPilotAI - Project Retrospective
 
 ## 1. What Went Well
 
@@ -45,4 +45,4 @@
 
 ## 6. Conclusion
 
-Building CostPilotAI helped me understand frontend development, TypeScript, cost calculation, and application architecture. The current version is a working frontend prototype, with backend and production features planned for future development.
+Building CoPilotAI helped me understand frontend development, TypeScript, cost calculation, and application architecture. The current version is a working frontend prototype, with backend and production features planned for future development.

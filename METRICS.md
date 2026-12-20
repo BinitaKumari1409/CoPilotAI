@@ -1,8 +1,8 @@
-# CostPilotAI - Product Metrics
+# CoPilotAI - Product Metrics
 
 ## 1. Overview
 
-This document defines the key metrics used to evaluate CostPilotAI.
+This document defines the key metrics used to evaluate CoPilotAI.
 
 ## 2. Acquisition Metrics
 

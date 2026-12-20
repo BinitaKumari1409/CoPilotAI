@@ -1,8 +1,8 @@
-# CostPilotAI - System Architecture
+# CoPilotAI - System Architecture
 
 ## 1. Project Overview
 
-CostPilotAI is a React-based web application designed to estimate and optimize AI API costs.
+CoPilotAI is a React-based web application designed to estimate and optimize AI API costs.
 
 It allows users to enter AI workload details, compare different models, and view estimated cost savings.
 
@@ -100,4 +100,4 @@ No production database or backend integration is currently implemented.
 
 ## 8. Conclusion
 
-CostPilotAI provides a foundation for understanding AI API expenses and exploring cost optimization opportunities through workload analysis and model comparisons.
+CoPilotAI provides a foundation for understanding AI API expenses and exploring cost optimization opportunities through workload analysis and model comparisons.

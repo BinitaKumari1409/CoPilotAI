@@ -1,8 +1,8 @@
-# CostPilotAI - Go-To-Market Strategy
+# CoPilotAI - Go-To-Market Strategy
 
 ## 1. Product Overview
 
-CostPilotAI helps developers and businesses estimate and optimize their monthly AI API expenses.
+CoPilotAI helps developers and businesses estimate and optimize their monthly AI API expenses.
 
 ## 2. Target Audience
 
@@ -18,7 +18,7 @@ Businesses using AI APIs may face increasing costs due to high token usage and i
 
 ## 4. Solution
 
-CostPilotAI provides:
+CoPilotAI provides:
 
 - AI workload cost estimation.
 - Multiple provider comparison.

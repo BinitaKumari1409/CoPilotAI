@@ -1,4 +1,4 @@
-# CostPilotAI - LLM Prompts
+# CoPilotAI - LLM Prompts
 
 ## 1. Purpose
 

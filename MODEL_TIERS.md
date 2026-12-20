@@ -1,10 +1,10 @@
-# CostPilotAI - Model Tiers
+# CoPilotAI - Model Tiers
 
 ## 1. Overview
 
 AI models can be grouped into different tiers based on their cost, performance and task requirements.
 
-CostPilotAI uses model pricing and user quality preferences to estimate cost optimization opportunities.
+CoPilotAI uses model pricing and user quality preferences to estimate cost optimization opportunities.
 
 ## 2. Model Quality Tiers
 

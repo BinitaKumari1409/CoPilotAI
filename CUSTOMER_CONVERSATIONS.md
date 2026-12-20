@@ -1,8 +1,8 @@
-# CostPilotAI - Customer Conversations
+# CoPilotAI - Customer Conversations
 
 ## 1. Purpose
 
-This document is used to record feedback from potential users of CostPilotAI.
+This document is used to record feedback from potential users of CoPilotAI.
 
 ## 2. Target Users
 
@@ -55,7 +55,7 @@ Actual findings will be added after speaking with potential users.
 ## 6. Next Steps
 
 - Contact potential users.
-- Demonstrate the CostPilotAI prototype.
+- Demonstrate the CoPilotAI prototype.
 - Collect honest feedback.
 - Identify common problems.
 - Improve the product based on feedback.

@@ -1,4 +1,4 @@
-# CostPilotAI - Landing Page Copy
+# CoPilotAI - Landing Page Copy
 
 ## Hero Section
 
@@ -18,9 +18,9 @@ Developers need a simple way to estimate costs and explore affordable alternativ
 
 ## Solution Section
 
-### Meet CostPilotAI
+### Meet CoPilotAI
 
-CostPilotAI helps you:
+CoPilotAI helps you:
 
 - Estimate monthly AI API expenses.
 - Compare multiple AI workloads.
@@ -64,7 +64,7 @@ Compare model costs and estimated savings.
 
 ### Take Control of Your AI Spending
 
-Start exploring your AI API costs with CostPilotAI.
+Start exploring your AI API costs with CoPilotAI.
 
 **Button:** Calculate My Cost
 
@@ -74,4 +74,4 @@ Cost estimates are based on configured pricing data and may differ from actual p
 
 ## Footer
 
-© 2026 CostPilotAI. All rights reserved.
+© 2026 CoPilotAI. All rights reserved.

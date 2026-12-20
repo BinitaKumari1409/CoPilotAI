@@ -1,8 +1,8 @@
-# CostPilotAI
+# CoPilotAI
 
 ## AI API Cost Optimization Platform
 
-CostPilotAI is a web application that helps users estimate and optimize their monthly AI API expenses across different AI providers and models.
+CoPilotAI is a web application that helps users estimate and optimize their monthly AI API expenses across different AI providers and models.
 
 ## Features
 
@@ -46,7 +46,7 @@ git clone YOUR_GITHUB_REPOSITORY_LINK
 2. Open the project folder.
 
 ```bash
-cd CostPilotAI
+cd CoPilotAI
 ```
 
 3. Install dependencies.
@@ -66,7 +66,7 @@ npm run dev
 ## Project Structure
 
 ```text
-CostPilotAI/
+CoPilotAI/
 ├── public/
 ├── src/
 │   ├── components/

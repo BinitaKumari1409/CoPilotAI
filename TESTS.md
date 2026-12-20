@@ -1,8 +1,8 @@
-# CostPilotAI - Testing Documentation
+# CoPilotAI - Testing Documentation
 
 ## 1. Testing Overview
 
-This document describes the test cases used to check the CostPilotAI application.
+This document describes the test cases used to check the CoPilotAI application.
 
 ## 2. Manual Test Cases
 
@@ -55,4 +55,4 @@ Record the actual result and Pass/Fail status after testing.
 
 ## 7. Conclusion
 
-Testing helps identify errors and improve the reliability of the CostPilotAI application.
+Testing helps identify errors and improve the reliability of the CoPilotAI application.

@@ -1,8 +1,8 @@
-# CostPilotAI - Pricing Sources
+# CoPilotAI - Pricing Sources
 
 ## 1. Overview
 
-CostPilotAI estimates AI API costs using input and output token pricing.
+CoPilotAI estimates AI API costs using input and output token pricing.
 
 All prices used in the current application are demo values. They have not yet been fully verified against current official provider pricing.
 

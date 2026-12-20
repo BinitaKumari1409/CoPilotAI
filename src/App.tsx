@@ -21,7 +21,7 @@ function App() {
   return (
     <div className="app">
       <nav className="navbar">
-        <h2>CostPilot<span>AI</span></h2>
+        <h2>CoPilot<span>AI</span></h2>
         <a href="#analyze">Analyze Usage</a>
       </nav>
 
@@ -84,7 +84,7 @@ function App() {
       </main>
 
       <footer>
-        © 2026 CostPilotAI. Built to optimize AI costs.
+        © 2026 CoPilotAI. Built to optimize AI costs.
       </footer>
     </div>
   );
