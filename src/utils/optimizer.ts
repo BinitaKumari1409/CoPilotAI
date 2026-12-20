@@ -50,11 +50,11 @@ export function optimizeWorkload(workload: Workload) {
         currentWithCaching.monthlyCost -
         bestResult.monthlyCost;
 
-    // Partial batch discount
+    // Batch processing: demo 20% discount
     const batchShare =
         workload.batchShare !== undefined
             ? Math.min(100, Math.max(0, workload.batchShare)) / 100
-            : workload.canWait === "Yes" ? 1 : 0;
+            : 0;
 
     const batchSavings =
         bestResult.monthlyCost * batchShare * 0.20;
@@ -62,6 +62,7 @@ export function optimizeWorkload(workload: Workload) {
     const costAfterBatch =
         bestResult.monthlyCost - batchSavings;
 
+    // Committed capacity: demo 20% discount
     const committedCapacityEligible =
         workload.committedCapacity === "Yes";
 

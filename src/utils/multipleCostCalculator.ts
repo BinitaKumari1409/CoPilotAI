@@ -37,7 +37,7 @@ export function calculateMultipleWorkloads(workloads: WorkloadLine[]) {
             id: item.id,
             provider: item.provider,
             model: item.model,
-            currentCost: current.monthlyCost,
+            currentCost: optimization?.currentCost ?? current.monthlyCost,
             optimizedCost:
                 optimization?.optimizedCost ?? current.monthlyCost,
             monthlySavings:
